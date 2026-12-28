@@ -12,8 +12,8 @@ class ClueTest {
         "J",
         0,
         "$200",
+        "What is the response",
         "This is the clue text",
-        "What is the answer",
         isDailyDouble,
         1234,
         "2024-10-29"
@@ -27,8 +27,8 @@ class ClueTest {
     assertEquals("J", clue.round());
     assertEquals(0, clue.categoryNumber());
     assertEquals("$200", clue.clueValue());
-    assertEquals("This is the clue text", clue.question());
-    assertEquals("What is the answer", clue.answer());
+    assertEquals("What is the response", clue.question());
+    assertEquals("This is the clue text", clue.answer());
     assertFalse(clue.isDailyDouble());
     assertEquals(1234, clue.gameId());
     assertEquals("2024-10-29", clue.gameDate());
@@ -44,7 +44,7 @@ class ClueTest {
   void testToStringContainsKeyFields() {
     String str = buildClue(false).toString();
     assertTrue(str.contains("SCIENCE"));
+    assertTrue(str.contains("What is the response"));
     assertTrue(str.contains("This is the clue text"));
-    assertTrue(str.contains("What is the answer"));
   }
 }

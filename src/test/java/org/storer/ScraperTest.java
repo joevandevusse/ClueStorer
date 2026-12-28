@@ -62,8 +62,8 @@ class ScraperTest {
         .orElseThrow(() -> new AssertionError("Expected J clue not found"));
 
     assertEquals("Nome in the west of the state is the main city on Norton Sound, an arm of this sea",
-        clue.question());
-    assertEquals("the Bering Sea", clue.answer());
+        clue.answer());
+    assertEquals("the Bering Sea", clue.question());
     assertFalse(clue.isDailyDouble());
   }
 
@@ -77,7 +77,7 @@ class ScraperTest {
         .findFirst()
         .orElseThrow(() -> new AssertionError("Expected DJ clue not found"));
 
-    assertEquals("fission", clue.answer());
+    assertEquals("fission", clue.question());
     assertFalse(clue.isDailyDouble());
   }
 
@@ -107,7 +107,7 @@ class ScraperTest {
         .orElseThrow(() -> new AssertionError("Expected FJ clue not found"));
 
     assertEquals("NEWS FROM THE STORK", fj.category());
-    assertEquals("Antarctica", fj.answer());
+    assertEquals("Antarctica", fj.question());
     assertFalse(fj.isDailyDouble());
   }
 }

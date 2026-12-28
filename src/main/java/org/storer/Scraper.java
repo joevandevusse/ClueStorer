@@ -121,8 +121,8 @@ public class Scraper {
       categoryNumber = Integer.parseInt(clueIdParts[2]) + 6 - 1;
     }
     String category = categories.get(categoryNumber);
-    return new Clue(category, round, categoryNumber, clueValue, clueText,
-        correctResponse, isDailyDouble, gameId, gameDate);
+    return new Clue(category, round, categoryNumber, clueValue, correctResponse,
+        clueText, isDailyDouble, gameId, gameDate);
   }
 
   private Clue constructFjClue(List<String> categories, String clueText,
@@ -131,8 +131,8 @@ public class Scraper {
         "FJ",
         categories.size() - 1,
         "$0",
-        clueText,
         correctResponse,
+        clueText,
         false,
         gameId,
         gameDate);
