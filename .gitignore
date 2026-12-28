@@ -36,7 +36,8 @@ build/
 
 ### Python ###
 .venv/
+__pycache__/
 *.log
 
 ### Data files ###
-jeopardy_dataset_seasons_1-41/
+jeopardy_dataset_seasons_*/

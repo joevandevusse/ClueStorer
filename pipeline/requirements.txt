@@ -1,0 +1,7 @@
+# Needs Python 3.10 or newer
+anthropic>=1.0
+psycopg2-binary
+tqdm
+# only for cluster_clues.py (old experiment)
+pandas
+scikit-learn
