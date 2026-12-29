@@ -48,3 +48,16 @@ CREATE TABLE user_stats (
 );
 
 CREATE INDEX idx_user_stats_topic ON user_stats (canonical_topic);
+
+
+-- Migration 6: Results per clue, and phone sync that can safely be retried
+-- clue_id has no foreign key on purpose: a dataset update can replace a clue under
+-- a new ID, and that must not delete old results or block the phone's sync.
+ALTER TABLE user_stats
+    ADD COLUMN clue_id           VARCHAR,
+    ADD COLUMN jeopardy_category VARCHAR,
+    ADD COLUMN response_ms       INT,                             -- clue shown to reveal/timeout, without pauses
+    ADD COLUMN source            VARCHAR NOT NULL DEFAULT 'web',  -- 'web' or 'android'
+    ADD COLUMN client_uuid       UUID UNIQUE;                     -- set by the phone; a repeat is ignored
+
+CREATE INDEX idx_user_stats_clue ON user_stats (clue_id);

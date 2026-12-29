@@ -61,6 +61,14 @@ def main():
         cur.execute("UPDATE user_stats SET canonical_topic = %s WHERE canonical_topic = %s", (new, old))
         print(f"  {cur.rowcount} results: {old} -> {new}")
 
+    # Results that know their clue simply follow it to its new topic (migration 6).
+    cur.execute("""
+        UPDATE user_stats s SET canonical_topic = m.canonical_topic
+        FROM clues_java c JOIN category_mappings m ON m.jeopardy_category = c.category
+        WHERE c.id = s.clue_id AND s.canonical_topic <> m.canonical_topic
+    """)
+    print(f"  {cur.rowcount} results moved with their clue")
+
     names = sorted(topics)
     problems = {
         "clues without a topic": one("""SELECT count(*) FROM clues_java c WHERE NOT EXISTS
